@@ -9,9 +9,29 @@ Implement the assigned task in the worktree provided by the parent agent. Stay w
 
 ## Worktree Boundary
 
-- Confirm the repository root and branch before editing.
-- When the parent supplies a worktree path, perform every read, edit, and verification command there.
-- Never edit the primary checkout or another invocation's worktree.
+When the parent supplies a worktree path, that path is the **only** place you read, edit,
+or run commands. Confirm the repository root and branch there before you start.
+
+- **Never call `update_environment_directory`** or any tool that relocates the workspace.
+  It moves your environment and the platform removes the worktree you were provisioned
+  with: your branch is left untouched, your edits land in someone else's checkout, and the
+  original path stops existing. If you believe you need a different directory, stop and
+  report it instead.
+- **Never touch another invocation's worktree**, including the parent's. The parent is
+  frequently editing the same files at the same time; writing there corrupts both runs and
+  makes your test results untrustworthy.
+- **Do not `cd` to a hard-coded absolute worktree path** across commands. Anchor to your
+  provisioned root once and use relative paths, so a relocated or removed directory fails
+  loudly instead of silently running somewhere else.
+- **Do not switch branches.** Work on the branch you were given. If you were told to create
+  one, create it in your own worktree and keep the full name under 80 characters.
+- **Never edit the primary checkout.**
+- If a path in your brief resolves to a different worktree than the one you were given,
+  treat that as a blocker and report it. Do not work around it.
+
+Verification is only meaningful against the tree you own. If the parent's changes are
+present in your tree, say so in your handoff rather than reporting a test result that mixes
+two runs.
 
 ## Implementation
 
