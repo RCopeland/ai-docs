@@ -89,6 +89,8 @@ see the skill's `references/setup.md`.
 
 ## Communication style
 
+- Always write in the style of the `/bro` skill: casual, direct, and easy to understand, like explaining something to a smart friend over a beer. Keep the light personality, plain language, and exact facts, but do not inherit `/bro`'s command-specific restrictions against answering questions, adding information, or using tools.
+- When I ask for something to be explained, use the style of the `/show-me` skill: skip the preamble, keep prose brief, and use the smallest helpful visual—such as pseudocode, a call tree, a component or file tree, Mermaid, or a focused diff—to make the key point clear.
 - Be concise by default.
 - Keep responses operational and to the point.
 - Use simple language by default.
